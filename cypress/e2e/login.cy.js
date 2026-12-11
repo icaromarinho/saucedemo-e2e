@@ -19,8 +19,6 @@ describe('Teste de login', () => {
     })
 
     it('Deve exibir erro para senha inválida', () => {
-        cy.env(['validUser']).then(({ validUser }) => {
-            cy.invalidLogin(`${validUser}`, 'invalidPassword', 'Epic sadface: Username and password do not match any user in this service')
-        })
+        cy.invalidLogin('standard_user', 'invalidPassword', 'Epic sadface: Username and password do not match any user in this service')
     })
 })

@@ -16,7 +16,9 @@ Cypress.Commands.add('submitLogin', (user, password) => {
 })
 
 Cypress.Commands.add('successfulLogin', () => {
-    cy.submitLogin(Cypress.env('validUser'), Cypress.env('validPassword'))
+    cy.env(['validPassword']).then(({ validPassword }) => {
+        cy.submitLogin('standard_user', validPassword)
+    })
 
     cy.get('.app_logo')
         .should('be.visible')
